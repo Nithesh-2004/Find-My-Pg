@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - FindMyPG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: slideDown 0.5s ease;
+        }
+
+        .welcome-section h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .stat-icon.purple { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+        }
+        .stat-icon.blue { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+        }
+        .stat-icon.orange { 
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
+        }
+
+        .stat-info h3 {
+            font-size: 2.5rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .section h2 i {
+            color: #667eea;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .action-btn i {
+            font-size: 2rem;
+        }
+
+        .pg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pg-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .pg-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .pg-card h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .pg-card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pg-card p i {
+            color: #667eea;
+        }
+
+        .pg-card .price {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 0 1rem 1rem;
+            }
+
+            .welcome-section {
+                padding: 1.5rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-info h3 {
+                font-size: 2rem;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pg-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        footer {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 4rem;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">FM</div>
+                <div class="logo-text">FindMyPG</div>
+            </div>
+            
+            <a href="login.html" class="logout-btn">
+                <i class="fa-solid fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h1>🏠 Welcome back, <span id="ownerName">Owner</span>!</h1>
+            <p>Manage your PG listings and bookings efficiently</p>
+        </div>
+
+        <div class="section">
+            <h2><i class="fa-solid fa-bolt"></i> Quick Actions</h2>
+            <div class="quick-actions">
+                <a href="add-pg.html" class="action-btn">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Add New PG</span>
+                </a>
+                <a href="my-listings.html" class="action-btn">
+                    <i class="fa-solid fa-list"></i>
+                    <span>My Listings</span>
+                </a>
+                <a href="view-bookings.html" class="action-btn">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>View Bookings</span>
+                </a>
+                <a href="profile.html" class="action-btn">
+                    <i class="fa-solid fa-user-edit"></i>
+                    <span>Edit Profile</span>
+                </a>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalPGs">5</h3>
+                    <p>My PG Listings</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalBookings">12</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pendingRequests">3</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div class="section">
+            <h2><i class="fa-solid fa-building"></i> My Recent Listings</h2>
+            <div class="pg-grid" id="pgListings">
+                <!-- Listings will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data - in a real app, this would come from a backend/database
+        const ownerData = {
+            name: "Rajesh Kumar",
+            totalPGs: 5,
+            totalBookings: 12,
+            pendingRequests: 3,
+            listings: [
+                {
+                    id: 1,
+                    name: "Sun PG Residency",
+                    location: "Sector 5, Bangalore",
+                    roomType: "Single Room",
+                    rent: 8500
+                },
+                {
+                    id: 2,
+                    name: "Green Valley PG",
+                    location: "Whitefield, Bangalore",
+                    roomType: "Shared Room",
+                    rent: 7000
+                },
+                {
+                    id: 3,
+                    name: "Elite Homes",
+                    location: "Koramangala, Bangalore",
+                    roomType: "Private Room",
+                    rent: 12000
+                },
+                {
+                    id: 4,
+                    name: "Urban Nest",
+                    location: "Indiranagar, Bangalore",
+                    roomType: "Double Sharing",
+                    rent: 9500
+                },
+                {
+                    id: 5,
+                    name: "Comfort Stay PG",
+                    location: "Electronic City, Bangalore",
+                    roomType: "Triple Sharing",
+                    rent: 6000
+                }
+            ]
+        };
+
+        // Load owner data
+        function loadDashboard() {
+            // Set owner name
+            document.getElementById('ownerName').textContent = ownerData.name;
+
+            // Update statistics
+            document.getElementById('totalPGs').textContent = ownerData.totalPGs;
+            document.getElementById('totalBookings').textContent = ownerData.totalBookings;
+            document.getElementById('pendingRequests').textContent = ownerData.pendingRequests;
+
+            // Load PG listings
+            const listingsContainer = document.getElementById('pgListings');
+            
+            if (ownerData.listings.length === 0) {
+                listingsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-building-slash"></i>
+                        <p>You haven't added any PG listings yet</p>
+                        <a href="add-pg.html" class="action-btn" style="display: inline-flex; max-width: 250px; margin: 0 auto;">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Your First PG</span>
+                        </a>
+                    </div>
+                `;
+            } else {
+                listingsContainer.innerHTML = ownerData.listings.map(pg => `
+                    <div class="pg-card">
+                        <h3>${pg.name}</h3>
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            ${pg.location}
+                        </p>
+                        <p>
+                            <i class="fa-solid fa-home"></i>
+                            ${pg.roomType}
+                        </p>
+                        <div class="price">₹${pg.rent.toLocaleString()}/month</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Animate statistics on load
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                obj.textContent = current;
+                if (current === end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        // Initialize dashboard
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+            
+            // Animate statistics
+            setTimeout(() => {
+                animateValue('totalPGs', 0, ownerData.totalPGs, 1000);
+                animateValue('totalBookings', 0, ownerData.totalBookings, 1200);
+                animateValue('pendingRequests', 0, ownerData.pendingRequests, 800);
+            }, 300);
+        });
+
+        // Add hover effect sound (optional)
+        document.querySelectorAll('.action-btn, .stat-card, .pg-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+    <footer>
+    &copy; 2025 FindMyPG. All rights reserved. | Making PG search simple and secure.
+  </footer>
+</body>
+</html>

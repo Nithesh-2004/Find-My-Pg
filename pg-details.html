@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Details - FindMyPG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-btn {
+            background: #f8f9fa;
+            color: #333;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        .back-btn:hover {
+            background: #e9ecef;
+            transform: translateX(-3px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem 2rem;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: slideDown 0.5s ease;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            overflow-x: auto;
+        }
+
+        .thumbnail {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .pg-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .pg-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .pg-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .price-tag small {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .detail-item i {
+            color: #667eea;
+            font-size: 1.3rem;
+            width: 30px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.8rem;
+            background: #f0f4ff;
+            border-radius: 10px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .amenity-item i {
+            font-size: 1.2rem;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+            animation: fadeInUp 0.5s ease 0.2s both;
+        }
+
+        .booking-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .contact-item i {
+            color: #667eea;
+            width: 25px;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-content i {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem 1rem;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                position: static;
+            }
+
+            .pg-title {
+                font-size: 1.5rem;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 2rem;
+            }
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">FM</div>
+                <div class="logo-text">FindMyPG</div>
+            </div>
+            <a href="search.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Search
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Image Gallery -->
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&h=500&fit=crop" 
+                 alt="PG Main Image" 
+                 class="main-image" 
+                 id="mainImage">
+            <div class="thumbnail-strip">
+                <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=200&h=150&fit=crop" 
+                     class="thumbnail active" 
+                     onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=200&h=150&fit=crop" 
+                     class="thumbnail" 
+                     onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200&h=150&fit=crop" 
+                     class="thumbnail" 
+                     onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=200&h=150&fit=crop" 
+                     class="thumbnail" 
+                     onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=200&h=150&fit=crop" 
+                     class="thumbnail" 
+                     onclick="changeImage(this.src)">
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- Main Info Section -->
+            <div class="info-section">
+                <div class="pg-header">
+                    <h1 class="pg-title" id="pgName">Sun PG Residency</h1>
+                    <div class="pg-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="pgLocation">Sector 5, Bangalore, Karnataka</span>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="rating-text">4.5 (128 reviews)</span>
+                    </div>
+                </div>
+
+                <div class="price-tag">
+                    ₹<span id="pgRent">8,500</span> <small>/month</small>
+                </div>
+
+                <h3 class="section-title">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Property Details
+                </h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-users"></i>
+                        <div>
+                            <div class="detail-label">Gender</div>
+                            <div class="detail-value" id="pgGender">Male</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-utensils"></i>
+                        <div>
+                            <div class="detail-label">Food Type</div>
+                            <div class="detail-value" id="pgFood">Vegetarian</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-door-open"></i>
+                        <div>
+                            <div class="detail-label">Occupancy</div>
+                            <div class="detail-value">2-3 Sharing</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-maximize"></i>
+                        <div>
+                            <div class="detail-label">Room Size</div>
+                            <div class="detail-value">200 sq ft</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">
+                    <i class="fa-solid fa-check-circle"></i>
+                    Amenities & Facilities
+                </h3>
+                <div class="amenities-grid" id="amenitiesList">
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-wifi"></i>
+                        <span>WiFi</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-snowflake"></i>
+                        <span>AC</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-shirt"></i>
+                        <span>Laundry</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-square-parking"></i>
+                        <span>Parking</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Security</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-video"></i>
+                        <span>CCTV</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Power Backup</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-broom"></i>
+                        <span>Housekeeping</span>
+                    </div>
+                </div>
+
+                <h3 class="section-title">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Description
+                </h3>
+                <p class="description">
+                    Welcome to Sun PG Residency, your home away from home! Located in the heart of Sector 5, Bangalore, 
+                    we offer comfortable and affordable accommodation for working professionals and students. Our PG features 
+                    spacious rooms with modern amenities, 24/7 security, and a friendly community atmosphere. 
+                    <br><br>
+                    The property is well-connected to major IT hubs, educational institutions, and public transport. 
+                    Nearby amenities include supermarkets, restaurants, hospitals, and entertainment centers. We provide 
+                    nutritious vegetarian meals, high-speed WiFi, and regular housekeeping services. Join us for a 
+                    comfortable and hassle-free living experience!
+                </p>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="booking-card">
+                <h3>Book Your Stay</h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName">
+                            <i class="fa-solid fa-user"></i> Full Name
+                        </label>
+                        <input type="text" id="fullName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fa-solid fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fa-solid fa-phone"></i> Phone Number
+                        </label>
+                        <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="moveIn">
+                            <i class="fa-solid fa-calendar"></i> Move-in Date
+                        </label>
+                        <input type="date" id="moveIn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupancy">
+                            <i class="fa-solid fa-bed"></i> Occupancy Type
+                        </label>
+                        <select id="occupancy" required>
+                            <option value="">Select</option>
+                            <option value="single">Single Sharing</option>
+                            <option value="double">Double Sharing</option>
+                            <option value="triple">Triple Sharing</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fa-solid fa-message"></i> Additional Requirements (Optional)
+                        </label>
+                        <textarea id="message" placeholder="Any special requirements or questions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="book-btn">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Book Now
+                    </button>
+                </form>
+
+                <div class="contact-info">
+                    <h4 style="margin-bottom: 1rem; color: #333;">Contact Owner</h4>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Mr. Rajesh Kumar</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>sunpg@example.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Booking Request Sent!</h2>
+            <p>Your booking request has been submitted successfully. The PG owner will contact you shortly to confirm your booking.</p>
+            <button class="modal-btn" onclick="closeModal()">Go to Dashboard</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 FindMyPG. All rights reserved. | Making PG search simple and secure.
+    </footer>
+
+    <script>
+        // PG Data
+        const pgData = {
+            1: {
+                name: "Sun PG Residency",
+                location: "Sector 5, Bangalore",
+                rent: 8500,
+                gender: "Male",
+                food: "Vegetarian",
+                images: [
+                    "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=500&fit=crop"
+                ]
+            },
+            2: {
+                name: "Maple Residency",
+                location: "High Street, Mumbai",
+                rent: 9500,
+                gender: "Female",
+                food: "Non-Vegetarian",
+                images: [
+                    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=500&fit=crop",
+                    "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&h=500&fit=crop"
+                ]
+            }
+        };
+
+        // Get PG ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const pgId = urlParams.get('id') || '1';
+        const currentPG = pgData[pgId] || pgData[1];
+
+        // Load PG Details
+        function loadPGDetails() {
+            document.getElementById('pgName').textContent = currentPG.name;
+            document.getElementById('pgLocation').textContent = currentPG.location;
+            document.getElementById('pgRent').textContent = currentPG.rent.toLocaleString();
+            document.getElementById('pgGender').textContent = currentPG.gender;
+            document.getElementById('pgFood').textContent = currentPG.food;
+
+            // Load main image
+            if (currentPG.images && currentPG.images.length > 0) {
+                document.getElementById('mainImage').src = currentPG.images[0];
+            }
+        }
+
+        // Change main image
+        function changeImage(src) {
+            const mainImage = document.getElementById('mainImage');
+            const largeSrc = src.replace('w=200&h=150', 'w=1200&h=500');
+            mainImage.src = largeSrc;
+
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Set minimum date for move-in
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('moveIn').min = today;
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                pgName: currentPG.name,
+                pgLocation: currentPG.location,
+                rent: currentPG.rent,
+                guestName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                moveInDate: document.getElementById('moveIn').value,
+                occupancy: document.getElementById('occupancy').value,
+                message: document.getElementById('message').value,
+                bookingDate: new Date().toISOString()
+            };
+
+            console.log('Booking Data:', formData);
+
+            // Save to sessionStorage and redirect to payment
+            sessionStorage.setItem('bookingData', JSON.stringify(formData));
+            window.location.href = 'booking-payment.html';
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            window.location.href = 'user_dashboard.html';
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', loadPGDetails);
+
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FindMyPG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-btn {
+            background: #f8f9fa;
+            color: #333;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        .back-btn:hover {
+            background: #e9ecef;
+            transform: translateX(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            animation: fadeInLeft 0.5s ease;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-avatar:hover .avatar-upload {
+            opacity: 1;
+        }
+
+        .avatar-upload input {
+            display: none;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-email {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeInRight 0.5s ease;
+        }
+
+        .form-card h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-card h2 i {
+            color: #667eea;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: #667eea;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .form-group label i {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-hint {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+
+        /* Buttons */
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 2px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        /* Success Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast i {
+            font-size: 1.5rem;
+        }
+
+        .toast.success i {
+            color: #10b981;
+        }
+
+        .toast.error i {
+            color: #ef4444;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .toast-message {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .toast-close {
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .toast-close:hover {
+            color: #333;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem 1rem;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                position: static;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .toast {
+                right: 1rem;
+                left: 1rem;
+            }
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">FM</div>
+                <div class="logo-text">FindMyPG</div>
+            </div>
+            <a href="user_dashboard.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="profile-grid">
+            <!-- Profile Sidebar -->
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">
+                    <span id="avatarInitial">PS</span>
+                    <div class="avatar-upload">
+                        <i class="fa-solid fa-camera"></i> Change Photo
+                        <input type="file" id="avatarInput" accept="image/*">
+                    </div>
+                </div>
+                <div class="profile-name" id="displayName">Priya Sharma</div>
+                <div class="profile-email" id="displayEmail">priya.sharma@example.com</div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Bookings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Confirmed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Form -->
+            <div class="form-card">
+                <h2>
+                    <i class="fa-solid fa-user-edit"></i>
+                    Edit Profile
+                </h2>
+                <p class="form-subtitle">Update your personal information</p>
+
+                <form id="profileForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-user"></i>
+                            Personal Information
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-user"></i>
+                                    Full Name
+                                </label>
+                                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-venus-mars"></i>
+                                    Gender
+                                </label>
+                                <select id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-cake-candles"></i>
+                                    Date of Birth
+                                </label>
+                                <input type="date" id="dob">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    Occupation
+                                </label>
+                                <select id="occupation" required>
+                                    <option value="">Select Occupation</option>
+                                    <option value="student">Student</option>
+                                    <option value="working">Working Professional</option>
+                                    <option value="business">Business</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-address-book"></i>
+                            Contact Information
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" id="email" placeholder="your.email@example.com" required>
+                                <span class="input-hint">We'll never share your email</span>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-phone"></i>
+                                    Phone Number
+                                </label>
+                                <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                    Alternate Phone
+                                </label>
+                                <input type="tel" id="altPhone" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    WhatsApp Number
+                                </label>
+                                <input type="tel" id="whatsapp" placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Current Address
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label>
+                                    <i class="fa-solid fa-home"></i>
+                                    Address Line
+                                </label>
+                                <input type="text" id="address" placeholder="House No., Street Name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-city"></i>
+                                    City
+                                </label>
+                                <input type="text" id="city" placeholder="Enter city">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-map"></i>
+                                    State
+                                </label>
+                                <input type="text" id="state" placeholder="Enter state">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-mailbox"></i>
+                                    PIN Code
+                                </label>
+                                <input type="text" id="pincode" placeholder="Enter PIN code" pattern="[0-9]{6}">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-flag"></i>
+                                    Country
+                                </label>
+                                <input type="text" id="country" placeholder="India" value="India">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Additional Information
+                        </div>
+                        <div class="form-group full-width">
+                            <label>
+                                <i class="fa-solid fa-comment"></i>
+                                About Me
+                            </label>
+                            <textarea id="about" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset Changes
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+
+                <div class="form-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn btn-danger" onclick="deleteAccount()">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle">Success</div>
+            <div class="toast-message" id="toastMessage">Profile updated successfully!</div>
+        </div>
+        <i class="fa-solid fa-xmark toast-close" onclick="hideToast()"></i>
+    </div>
+
+    <footer>
+        &copy; 2025 FindMyPG. All rights reserved. | Making PG search simple and secure.
+    </footer>
+
+    <script>
+        // Default profile data
+        const defaultProfile = {
+            fullName: "Priya Sharma",
+            gender: "female",
+            dob: "1998-05-15",
+            occupation: "working",
+            email: "priya.sharma@example.com",
+            phone: "+91 9876543210",
+            altPhone: "",
+            whatsapp: "+91 9876543210",
+            address: "123, MG Road",
+            city: "Bangalore",
+            state: "Karnataka",
+            pincode: "560001",
+            country: "India",
+            about: "Looking for a comfortable PG accommodation in Bangalore.",
+            avatar: ""
+        };
+
+        // Load profile from localStorage or use default
+        let userProfile = JSON.parse(localStorage.getItem('userProfile')) || defaultProfile;
+
+        // Load profile data into form
+        function loadProfile() {
+            document.getElementById('fullName').value = userProfile.fullName;
+            document.getElementById('gender').value = userProfile.gender;
+            document.getElementById('dob').value = userProfile.dob;
+            document.getElementById('occupation').value = userProfile.occupation;
+            document.getElementById('email').value = userProfile.email;
+            document.getElementById('phone').value = userProfile.phone;
+            document.getElementById('altPhone').value = userProfile.altPhone || '';
+            document.getElementById('whatsapp').value = userProfile.whatsapp || '';
+            document.getElementById('address').value = userProfile.address || '';
+            document.getElementById('city').value = userProfile.city || '';
+            document.getElementById('state').value = userProfile.state || '';
+            document.getElementById('pincode').value = userProfile.pincode || '';
+            document.getElementById('country').value = userProfile.country || 'India';
+            document.getElementById('about').value = userProfile.about || '';
+
+            // Update profile card
+            document.getElementById('displayName').textContent = userProfile.fullName;
+            document.getElementById('displayEmail').textContent = userProfile.email;
+            
+            // Update avatar
+            const initials = userProfile.fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('avatarInitial').textContent = initials;
+
+            if (userProfile.avatar) {
+                document.getElementById('profileAvatar').innerHTML = `
+                    <img src="${userProfile.avatar}" alt="Profile">
+                    <div class="avatar-upload">
+                        <i class="fa-solid fa-camera"></i> Change Photo
+                        <input type="file" id="avatarInput" accept="image/*">
+                    </div>
+                `;
+                setupAvatarUpload();
+            }
+        }
+
+        // Save profile
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            userProfile = {
+                fullName: document.getElementById('fullName').value,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                occupation: document.getElementById('occupation').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                altPhone: document.getElementById('altPhone').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value,
+                country: document.getElementById('country').value,
+                about: document.getElementById('about').value,
+                avatar: userProfile.avatar || ''
+            };
+
+            // Save to localStorage
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+
+            // Update display
+            loadProfile();
+
+            // Show success toast
+            showToast('success', 'Profile Updated!', 'Your profile has been updated successfully.');
+        });
+
+        // Reset form
+        function resetForm() {
+            loadProfile();
+            showToast('success', 'Form Reset', 'All changes have been discarded.');
+        }
+
+        // Delete account
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                localStorage.removeItem('userProfile');
+                localStorage.removeItem('myBookings');
+                showToast('error', 'Account Deleted', 'Your account has been deleted.');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        }
+
+        // Avatar upload
+        function setupAvatarUpload() {
+            const avatarInput = document.getElementById('avatarInput');
+            if (avatarInput) {
+                avatarInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            userProfile.avatar = e.target.result;
+                            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+                            loadProfile();
+                            showToast('success', 'Photo Updated', 'Your profile photo has been updated.');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+
+        // Toast notification
+        function showToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('i:first-child');
+            
+            toast.className = 'toast ' + type + ' active';
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check';
+            } else if (type === 'error') {
+                toastIcon.className = 'fa-solid fa-circle-xmark';
+            }
+
+            setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.remove('active');
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProfile();
+            setupAvatarUpload();
+        });
+
+        // Auto-fill WhatsApp with phone number
+        document.getElementById('phone').addEventListener('blur', function() {
+            const whatsappField = document.getElementById('whatsapp');
+            if (!whatsappField.value) {
+                whatsappField.value = this.value;
+            }
+        });
+
+        // PIN code validation
+        document.getElementById('pincode').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+        });
+    </script>
+</body>
+</html>
